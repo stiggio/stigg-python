@@ -14,6 +14,12 @@ class EntityUnarchiveParams(TypedDict, total=False):
     ids: Required[SequenceNotStr[str]]
     """Entity identifiers to act on"""
 
+    resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
+    """The customer's resource (subscription) whose own governance tree to use.
+
+    Omit to use the customer's tree.
+    """
+
     x_account_id: Annotated[str, PropertyInfo(alias="X-ACCOUNT-ID")]
 
     x_environment_id: Annotated[str, PropertyInfo(alias="X-ENVIRONMENT-ID")]

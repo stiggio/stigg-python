@@ -15,6 +15,12 @@ class AssignmentUpsertParams(TypedDict, total=False):
     assignments: Required[Iterable[Assignment]]
     """Assignments to upsert (1–100 per request)"""
 
+    resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
+    """The customer's resource (subscription) whose own governance tree to use.
+
+    Omit to use the customer's tree.
+    """
+
     x_account_id: Annotated[str, PropertyInfo(alias="X-ACCOUNT-ID")]
 
     x_environment_id: Annotated[str, PropertyInfo(alias="X-ENVIRONMENT-ID")]

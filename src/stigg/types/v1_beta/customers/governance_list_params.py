@@ -62,6 +62,12 @@ class GovernanceListParams(TypedDict, total=False):
     order: Literal["asc", "desc"]
     """Sort direction: `asc` or `desc` (default `desc`)."""
 
+    resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
+    """The customer's resource (subscription) whose own governance tree to use.
+
+    Omit to use the customer's tree.
+    """
+
     scope: Literal["all", "nodeWide", "scoped"]
     """
     Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or

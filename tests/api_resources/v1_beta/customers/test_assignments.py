@@ -45,6 +45,7 @@ class TestAssignments:
                 entity_id="entityId",
                 feature_id="featureId",
                 limit=1,
+                resource_id="resourceId",
                 x_account_id="X-ACCOUNT-ID",
                 x_environment_id="X-ENVIRONMENT-ID",
             )
@@ -125,6 +126,7 @@ class TestAssignments:
                         "usage_limit": 2000,
                     },
                 ],
+                resource_id="resourceId",
                 x_account_id="X-ACCOUNT-ID",
                 x_environment_id="X-ENVIRONMENT-ID",
             )
@@ -199,6 +201,7 @@ class TestAsyncAssignments:
                 entity_id="entityId",
                 feature_id="featureId",
                 limit=1,
+                resource_id="resourceId",
                 x_account_id="X-ACCOUNT-ID",
                 x_environment_id="X-ENVIRONMENT-ID",
             )
@@ -279,6 +282,7 @@ class TestAsyncAssignments:
                         "usage_limit": 2000,
                     },
                 ],
+                resource_id="resourceId",
                 x_account_id="X-ACCOUNT-ID",
                 x_environment_id="X-ENVIRONMENT-ID",
             )

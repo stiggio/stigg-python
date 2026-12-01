@@ -24,6 +24,7 @@ from ....types.v1_beta.customers import (
     entity_list_params,
     entity_upsert_params,
     entity_archive_params,
+    entity_retrieve_params,
     entity_unarchive_params,
 )
 from ....types.v1_beta.customers.entity_list_response import EntityListResponse
@@ -61,6 +62,7 @@ class EntitiesResource(SyncAPIResource):
         entity_id: str,
         *,
         id: str,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -76,6 +78,9 @@ class EntitiesResource(SyncAPIResource):
         use `GET /api/v1/customers/{id}/entities/{entityId}`.
 
         Args:
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -100,7 +105,11 @@ class EntitiesResource(SyncAPIResource):
         return self._get(
             path_template("/api/v1-beta/customers/{id}/entities/{entity_id}", id=id, entity_id=entity_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"resource_id": resource_id}, entity_retrieve_params.EntityRetrieveParams),
             ),
             cast_to=EntityRetrieveResponse,
         )
@@ -115,6 +124,7 @@ class EntitiesResource(SyncAPIResource):
         entity_type_id: str | Omit = omit,
         include_archived: Literal["true", "false"] | Omit = omit,
         limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -139,6 +149,9 @@ class EntitiesResource(SyncAPIResource):
           include_archived: Whether to include archived entities. One of: true, false
 
           limit: Maximum number of items to return
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -174,6 +187,7 @@ class EntitiesResource(SyncAPIResource):
                         "entity_type_id": entity_type_id,
                         "include_archived": include_archived,
                         "limit": limit,
+                        "resource_id": resource_id,
                     },
                     entity_list_params.EntityListParams,
                 ),
@@ -187,6 +201,7 @@ class EntitiesResource(SyncAPIResource):
         id: str,
         *,
         ids: SequenceNotStr[str],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -204,6 +219,9 @@ class EntitiesResource(SyncAPIResource):
 
         Args:
           ids: Entity identifiers to act on
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -228,7 +246,11 @@ class EntitiesResource(SyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities/archive", id=id),
             body=maybe_transform({"ids": ids}, entity_archive_params.EntityArchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"resource_id": resource_id}, entity_archive_params.EntityArchiveParams),
             ),
             cast_to=EntityArchiveResponse,
         )
@@ -241,6 +263,7 @@ class EntitiesResource(SyncAPIResource):
         id: str,
         *,
         ids: SequenceNotStr[str],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -257,6 +280,9 @@ class EntitiesResource(SyncAPIResource):
 
         Args:
           ids: Entity identifiers to act on
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -281,7 +307,11 @@ class EntitiesResource(SyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities/unarchive", id=id),
             body=maybe_transform({"ids": ids}, entity_unarchive_params.EntityUnarchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"resource_id": resource_id}, entity_unarchive_params.EntityUnarchiveParams),
             ),
             cast_to=EntityUnarchiveResponse,
         )
@@ -292,6 +322,7 @@ class EntitiesResource(SyncAPIResource):
         id: str,
         *,
         entities: Iterable[entity_upsert_params.Entity],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -310,6 +341,9 @@ class EntitiesResource(SyncAPIResource):
 
         Args:
           entities: List of entities to create or update (1-100 entries)
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -334,7 +368,11 @@ class EntitiesResource(SyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities", id=id),
             body=maybe_transform({"entities": entities}, entity_upsert_params.EntityUpsertParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"resource_id": resource_id}, entity_upsert_params.EntityUpsertParams),
             ),
             cast_to=EntityUpsertResponse,
         )
@@ -366,6 +404,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
         entity_id: str,
         *,
         id: str,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -381,6 +420,9 @@ class AsyncEntitiesResource(AsyncAPIResource):
         use `GET /api/v1/customers/{id}/entities/{entityId}`.
 
         Args:
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -405,7 +447,13 @@ class AsyncEntitiesResource(AsyncAPIResource):
         return await self._get(
             path_template("/api/v1-beta/customers/{id}/entities/{entity_id}", id=id, entity_id=entity_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"resource_id": resource_id}, entity_retrieve_params.EntityRetrieveParams
+                ),
             ),
             cast_to=EntityRetrieveResponse,
         )
@@ -420,6 +468,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
         entity_type_id: str | Omit = omit,
         include_archived: Literal["true", "false"] | Omit = omit,
         limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -444,6 +493,9 @@ class AsyncEntitiesResource(AsyncAPIResource):
           include_archived: Whether to include archived entities. One of: true, false
 
           limit: Maximum number of items to return
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -479,6 +531,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
                         "entity_type_id": entity_type_id,
                         "include_archived": include_archived,
                         "limit": limit,
+                        "resource_id": resource_id,
                     },
                     entity_list_params.EntityListParams,
                 ),
@@ -492,6 +545,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
         id: str,
         *,
         ids: SequenceNotStr[str],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -509,6 +563,9 @@ class AsyncEntitiesResource(AsyncAPIResource):
 
         Args:
           ids: Entity identifiers to act on
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -533,7 +590,13 @@ class AsyncEntitiesResource(AsyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities/archive", id=id),
             body=await async_maybe_transform({"ids": ids}, entity_archive_params.EntityArchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"resource_id": resource_id}, entity_archive_params.EntityArchiveParams
+                ),
             ),
             cast_to=EntityArchiveResponse,
         )
@@ -546,6 +609,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
         id: str,
         *,
         ids: SequenceNotStr[str],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -562,6 +626,9 @@ class AsyncEntitiesResource(AsyncAPIResource):
 
         Args:
           ids: Entity identifiers to act on
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -586,7 +653,13 @@ class AsyncEntitiesResource(AsyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities/unarchive", id=id),
             body=await async_maybe_transform({"ids": ids}, entity_unarchive_params.EntityUnarchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"resource_id": resource_id}, entity_unarchive_params.EntityUnarchiveParams
+                ),
             ),
             cast_to=EntityUnarchiveResponse,
         )
@@ -597,6 +670,7 @@ class AsyncEntitiesResource(AsyncAPIResource):
         id: str,
         *,
         entities: Iterable[entity_upsert_params.Entity],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -615,6 +689,9 @@ class AsyncEntitiesResource(AsyncAPIResource):
 
         Args:
           entities: List of entities to create or update (1-100 entries)
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -639,7 +716,13 @@ class AsyncEntitiesResource(AsyncAPIResource):
             path_template("/api/v1-beta/customers/{id}/entities", id=id),
             body=await async_maybe_transform({"entities": entities}, entity_upsert_params.EntityUpsertParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"resource_id": resource_id}, entity_upsert_params.EntityUpsertParams
+                ),
             ),
             cast_to=EntityUpsertResponse,
         )

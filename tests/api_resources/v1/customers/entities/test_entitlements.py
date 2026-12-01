@@ -40,6 +40,7 @@ class TestEntitlements:
             entity_id="entityId",
             feature_id="featureId",
             limit=1,
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -115,6 +116,7 @@ class TestEntitlements:
                     "usage_limit": 2000,
                 },
             ],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -182,6 +184,7 @@ class TestAsyncEntitlements:
             entity_id="entityId",
             feature_id="featureId",
             limit=1,
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -257,6 +260,7 @@ class TestAsyncEntitlements:
                     "usage_limit": 2000,
                 },
             ],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )

@@ -57,6 +57,7 @@ class GovernanceResource(SyncAPIResource):
         limit: int | Omit = omit,
         min_utilization: float | Omit = omit,
         order: Literal["asc", "desc"] | Omit = omit,
+        resource_id: str | Omit = omit,
         scope: Literal["all", "nodeWide", "scoped"] | Omit = omit,
         sort_by: Literal["utilization", "currentUsage", "usageLimit", "scopeSize", "id", "createdAt"] | Omit = omit,
         x_account_id: str | Omit = omit,
@@ -102,6 +103,9 @@ class GovernanceResource(SyncAPIResource):
 
           order: Sort direction: `asc` or `desc` (default `desc`).
 
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
+
           scope: Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or
               `scoped` (non-empty only).
 
@@ -146,6 +150,7 @@ class GovernanceResource(SyncAPIResource):
                         "limit": limit,
                         "min_utilization": min_utilization,
                         "order": order,
+                        "resource_id": resource_id,
                         "scope": scope,
                         "sort_by": sort_by,
                     },
@@ -189,6 +194,7 @@ class AsyncGovernanceResource(AsyncAPIResource):
         limit: int | Omit = omit,
         min_utilization: float | Omit = omit,
         order: Literal["asc", "desc"] | Omit = omit,
+        resource_id: str | Omit = omit,
         scope: Literal["all", "nodeWide", "scoped"] | Omit = omit,
         sort_by: Literal["utilization", "currentUsage", "usageLimit", "scopeSize", "id", "createdAt"] | Omit = omit,
         x_account_id: str | Omit = omit,
@@ -234,6 +240,9 @@ class AsyncGovernanceResource(AsyncAPIResource):
 
           order: Sort direction: `asc` or `desc` (default `desc`).
 
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
+
           scope: Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or
               `scoped` (non-empty only).
 
@@ -278,6 +287,7 @@ class AsyncGovernanceResource(AsyncAPIResource):
                         "limit": limit,
                         "min_utilization": min_utilization,
                         "order": order,
+                        "resource_id": resource_id,
                         "scope": scope,
                         "sort_by": sort_by,
                     },

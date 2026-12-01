@@ -7,6 +7,7 @@ from .entity_list_response import EntityListResponse as EntityListResponse
 from .entity_upsert_params import EntityUpsertParams as EntityUpsertParams
 from .entity_archive_params import EntityArchiveParams as EntityArchiveParams
 from .assignment_list_params import AssignmentListParams as AssignmentListParams
+from .entity_retrieve_params import EntityRetrieveParams as EntityRetrieveParams
 from .entity_upsert_response import EntityUpsertResponse as EntityUpsertResponse
 from .governance_list_params import GovernanceListParams as GovernanceListParams
 from .entity_archive_response import EntityArchiveResponse as EntityArchiveResponse

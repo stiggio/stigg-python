@@ -38,6 +38,7 @@ class TestEntities:
         entity = client.v1.customers.entities.retrieve(
             entity_id="x",
             id="id",
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -104,6 +105,7 @@ class TestEntities:
             entity_type_id="entityTypeId",
             include_archived="true",
             limit=1,
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -158,6 +160,7 @@ class TestEntities:
         entity = client.v1.customers.entities.archive(
             id="id",
             ids=["user-7f3a0c1d", "user-c4d1b2e9"],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -231,6 +234,7 @@ class TestEntities:
                     "metadata": {"email": "john@acme.com"},
                 },
             ],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -294,6 +298,7 @@ class TestAsyncEntities:
         entity = await async_client.v1.customers.entities.retrieve(
             entity_id="x",
             id="id",
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -360,6 +365,7 @@ class TestAsyncEntities:
             entity_type_id="entityTypeId",
             include_archived="true",
             limit=1,
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -414,6 +420,7 @@ class TestAsyncEntities:
         entity = await async_client.v1.customers.entities.archive(
             id="id",
             ids=["user-7f3a0c1d", "user-c4d1b2e9"],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -487,6 +494,7 @@ class TestAsyncEntities:
                     "metadata": {"email": "john@acme.com"},
                 },
             ],
+            resource_id="resourceId",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )

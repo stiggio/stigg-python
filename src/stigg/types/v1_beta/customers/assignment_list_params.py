@@ -34,6 +34,12 @@ class AssignmentListParams(TypedDict, total=False):
     limit: int
     """Maximum number of items to return"""
 
+    resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
+    """The customer's resource (subscription) whose own governance tree to use.
+
+    Omit to use the customer's tree.
+    """
+
     x_account_id: Annotated[str, PropertyInfo(alias="X-ACCOUNT-ID")]
 
     x_environment_id: Annotated[str, PropertyInfo(alias="X-ENVIRONMENT-ID")]

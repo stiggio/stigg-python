@@ -55,6 +55,7 @@ class EntitlementsResource(SyncAPIResource):
         entity_id: str | Omit = omit,
         feature_id: str | Omit = omit,
         limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -83,6 +84,9 @@ class EntitlementsResource(SyncAPIResource):
               with `currencyId`.
 
           limit: Maximum number of items to return
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -119,6 +123,7 @@ class EntitlementsResource(SyncAPIResource):
                         "entity_id": entity_id,
                         "feature_id": feature_id,
                         "limit": limit,
+                        "resource_id": resource_id,
                     },
                     entitlement_list_params.EntitlementListParams,
                 ),
@@ -131,6 +136,7 @@ class EntitlementsResource(SyncAPIResource):
         id: str,
         *,
         entity_entitlements: Iterable[entitlement_upsert_params.EntityEntitlement],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -149,6 +155,9 @@ class EntitlementsResource(SyncAPIResource):
 
         Args:
           entity_entitlements: Entity entitlements to upsert (1–100 per request)
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -175,7 +184,11 @@ class EntitlementsResource(SyncAPIResource):
                 {"entity_entitlements": entity_entitlements}, entitlement_upsert_params.EntitlementUpsertParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"resource_id": resource_id}, entitlement_upsert_params.EntitlementUpsertParams),
             ),
             cast_to=EntitlementUpsertResponse,
         )
@@ -211,6 +224,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         entity_id: str | Omit = omit,
         feature_id: str | Omit = omit,
         limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -239,6 +253,9 @@ class AsyncEntitlementsResource(AsyncAPIResource):
               with `currencyId`.
 
           limit: Maximum number of items to return
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -275,6 +292,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
                         "entity_id": entity_id,
                         "feature_id": feature_id,
                         "limit": limit,
+                        "resource_id": resource_id,
                     },
                     entitlement_list_params.EntitlementListParams,
                 ),
@@ -287,6 +305,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         id: str,
         *,
         entity_entitlements: Iterable[entitlement_upsert_params.EntityEntitlement],
+        resource_id: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -305,6 +324,9 @@ class AsyncEntitlementsResource(AsyncAPIResource):
 
         Args:
           entity_entitlements: Entity entitlements to upsert (1–100 per request)
+
+          resource_id: The customer's resource (subscription) whose own governance tree to use. Omit to
+              use the customer's tree.
 
           extra_headers: Send extra headers
 
@@ -331,7 +353,13 @@ class AsyncEntitlementsResource(AsyncAPIResource):
                 {"entity_entitlements": entity_entitlements}, entitlement_upsert_params.EntitlementUpsertParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"resource_id": resource_id}, entitlement_upsert_params.EntitlementUpsertParams
+                ),
             ),
             cast_to=EntitlementUpsertResponse,
         )
