@@ -64,6 +64,7 @@ class TestGrants:
             payment_collection_method="CHARGE",
             priority=0,
             resource_id="resourceId",
+            idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -171,6 +172,7 @@ class TestGrants:
     def test_method_void_with_all_params(self, client: Stigg) -> None:
         grant = client.v1.credits.grants.void(
             id="x",
+            idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -261,6 +263,7 @@ class TestAsyncGrants:
             payment_collection_method="CHARGE",
             priority=0,
             resource_id="resourceId",
+            idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -368,6 +371,7 @@ class TestAsyncGrants:
     async def test_method_void_with_all_params(self, async_client: AsyncStigg) -> None:
         grant = await async_client.v1.credits.grants.void(
             id="x",
+            idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )

@@ -67,6 +67,7 @@ class GrantsResource(SyncAPIResource):
         payment_collection_method: Literal["CHARGE", "INVOICE", "NONE"] | Omit = omit,
         priority: int | Omit = omit,
         resource_id: str | Omit = omit,
+        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -137,6 +138,7 @@ class GrantsResource(SyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -253,6 +255,7 @@ class GrantsResource(SyncAPIResource):
         self,
         id: str,
         *,
+        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -280,6 +283,7 @@ class GrantsResource(SyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -335,6 +339,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         payment_collection_method: Literal["CHARGE", "INVOICE", "NONE"] | Omit = omit,
         priority: int | Omit = omit,
         resource_id: str | Omit = omit,
+        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -405,6 +410,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -521,6 +527,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -548,6 +555,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
