@@ -189,7 +189,10 @@ class CreditsResource(SyncAPIResource):
 
           before: Return items that come before this cursor
 
-          currency_id: Filter by currency ID
+          currency_id: Filter by currency ID. Optional. When omitted, defaults to the oldest active
+              currency in the environment by creation date. Archived currencies are excluded
+              from the default. If the default currency has no usage for this customer,
+              `series` is empty. The response's `currency` field shows which currency was used
 
           end_date: End date for the credit usage time range (ISO 8601). Defaults to now when
               startDate is provided
@@ -472,7 +475,10 @@ class AsyncCreditsResource(AsyncAPIResource):
 
           before: Return items that come before this cursor
 
-          currency_id: Filter by currency ID
+          currency_id: Filter by currency ID. Optional. When omitted, defaults to the oldest active
+              currency in the environment by creation date. Archived currencies are excluded
+              from the default. If the default currency has no usage for this customer,
+              `series` is empty. The response's `currency` field shows which currency was used
 
           end_date: End date for the credit usage time range (ISO 8601). Defaults to now when
               startDate is provided

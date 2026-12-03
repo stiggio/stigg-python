@@ -22,7 +22,13 @@ class CreditGetUsageParams(TypedDict, total=False):
     """Return items that come before this cursor"""
 
     currency_id: Annotated[str, PropertyInfo(alias="currencyId")]
-    """Filter by currency ID"""
+    """Filter by currency ID.
+
+    Optional. When omitted, defaults to the oldest active currency in the
+    environment by creation date. Archived currencies are excluded from the default.
+    If the default currency has no usage for this customer, `series` is empty. The
+    response's `currency` field shows which currency was used
+    """
 
     end_date: Annotated[Union[str, datetime], PropertyInfo(alias="endDate", format="iso8601")]
     """End date for the credit usage time range (ISO 8601).
