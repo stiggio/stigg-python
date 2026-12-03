@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-beta.60](https://github.com/stiggio/stigg-python/compare/v0.1.0-beta.59...v0.1.0-beta.60) (2026-12-03)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([8834e62](https://github.com/stiggio/stigg-python/commit/8834e621671162483fd1b255a254e406010e7067))
+* sync OpenAPI spec from stigg-api ([a1395aa](https://github.com/stiggio/stigg-python/commit/a1395aae9996a3bffcd203a915ad817771dc38bf))
+
 ## [0.1.0-beta.59](https://github.com/stiggio/stigg-python/compare/v0.1.0-beta.58...v0.1.0-beta.59) (2026-11-25)
 
 
