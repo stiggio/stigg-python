@@ -51,10 +51,11 @@ class ConsumptionResource(SyncAPIResource):
         amount: float,
         currency_id: str,
         customer_id: str,
-        idempotency_key: str,
         created_at: Union[str, datetime] | Omit = omit,
         dimensions: Dict[str, Union[str, float, bool]] | Omit = omit,
+        body_idempotency_key: str | Omit = omit,
         resource_id: str | Omit = omit,
+        header_idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -75,11 +76,12 @@ class ConsumptionResource(SyncAPIResource):
 
           customer_id: The customer to consume credits from (required)
 
-          idempotency_key: A unique key used to deduplicate the consumption (required)
-
           created_at: Optional timestamp the consumption is attributed to
 
           dimensions: Optional dimensions describing the consumption
+
+          body_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
+              deduplicate the consumption. A request must send this key or the header.
 
           resource_id: Optional resource the consumption is attributed to
 
@@ -94,6 +96,7 @@ class ConsumptionResource(SyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": header_idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -107,9 +110,9 @@ class ConsumptionResource(SyncAPIResource):
                     "amount": amount,
                     "currency_id": currency_id,
                     "customer_id": customer_id,
-                    "idempotency_key": idempotency_key,
                     "created_at": created_at,
                     "dimensions": dimensions,
+                    "body_idempotency_key": body_idempotency_key,
                     "resource_id": resource_id,
                 },
                 consumption_consume_params.ConsumptionConsumeParams,
@@ -196,10 +199,11 @@ class AsyncConsumptionResource(AsyncAPIResource):
         amount: float,
         currency_id: str,
         customer_id: str,
-        idempotency_key: str,
         created_at: Union[str, datetime] | Omit = omit,
         dimensions: Dict[str, Union[str, float, bool]] | Omit = omit,
+        body_idempotency_key: str | Omit = omit,
         resource_id: str | Omit = omit,
+        header_idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -220,11 +224,12 @@ class AsyncConsumptionResource(AsyncAPIResource):
 
           customer_id: The customer to consume credits from (required)
 
-          idempotency_key: A unique key used to deduplicate the consumption (required)
-
           created_at: Optional timestamp the consumption is attributed to
 
           dimensions: Optional dimensions describing the consumption
+
+          body_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
+              deduplicate the consumption. A request must send this key or the header.
 
           resource_id: Optional resource the consumption is attributed to
 
@@ -239,6 +244,7 @@ class AsyncConsumptionResource(AsyncAPIResource):
         extra_headers = {
             **strip_not_given(
                 {
+                    "Idempotency-Key": header_idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -252,9 +258,9 @@ class AsyncConsumptionResource(AsyncAPIResource):
                     "amount": amount,
                     "currency_id": currency_id,
                     "customer_id": customer_id,
-                    "idempotency_key": idempotency_key,
                     "created_at": created_at,
                     "dimensions": dimensions,
+                    "body_idempotency_key": body_idempotency_key,
                     "resource_id": resource_id,
                 },
                 consumption_consume_params.ConsumptionConsumeParams,

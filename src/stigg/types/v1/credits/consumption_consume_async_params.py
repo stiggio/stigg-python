@@ -21,7 +21,7 @@ class ConsumptionConsumeAsyncParams(TypedDict, total=False):
 
 
 class Consumption(TypedDict, total=False):
-    """Request body for consuming credits directly from a wallet"""
+    """A single credit consumption in an asynchronous batch"""
 
     amount: Required[float]
     """The amount of credits to consume"""

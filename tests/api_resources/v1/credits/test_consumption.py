@@ -28,7 +28,6 @@ class TestConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         )
         assert_matches_type(ConsumptionConsumeResponse, consumption, path=["response"])
 
@@ -39,10 +38,11 @@ class TestConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
             created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             dimensions={"foo": "string"},
+            body_idempotency_key="x",
             resource_id="resourceId",
+            header_idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -55,7 +55,6 @@ class TestConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         )
 
         assert response.is_closed is True
@@ -70,7 +69,6 @@ class TestConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -168,7 +166,6 @@ class TestAsyncConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         )
         assert_matches_type(ConsumptionConsumeResponse, consumption, path=["response"])
 
@@ -179,10 +176,11 @@ class TestAsyncConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
             created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             dimensions={"foo": "string"},
+            body_idempotency_key="x",
             resource_id="resourceId",
+            header_idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -195,7 +193,6 @@ class TestAsyncConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         )
 
         assert response.is_closed is True
@@ -210,7 +207,6 @@ class TestAsyncConsumption:
             amount=1,
             currency_id="currencyId",
             customer_id="customerId",
-            idempotency_key="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
