@@ -54,6 +54,7 @@ class FutureUpdateResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CancelSubscription:
         """
         Cancels a subscription update that is pending payment completion.
@@ -66,6 +67,8 @@ class FutureUpdateResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -81,7 +84,11 @@ class FutureUpdateResource(SyncAPIResource):
         return self._delete(
             path_template("/api/v1/subscriptions/{id}/future-update/pending-payment", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CancelSubscription,
         )
@@ -98,6 +105,7 @@ class FutureUpdateResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CancelSubscription:
         """
         Cancels a scheduled subscription update, such as a future downgrade or plan
@@ -111,6 +119,8 @@ class FutureUpdateResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -126,7 +136,11 @@ class FutureUpdateResource(SyncAPIResource):
         return self._delete(
             path_template("/api/v1/subscriptions/{id}/future-update/schedule", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CancelSubscription,
         )
@@ -166,6 +180,7 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CancelSubscription:
         """
         Cancels a subscription update that is pending payment completion.
@@ -178,6 +193,8 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -193,7 +210,11 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
         return await self._delete(
             path_template("/api/v1/subscriptions/{id}/future-update/pending-payment", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CancelSubscription,
         )
@@ -210,6 +231,7 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CancelSubscription:
         """
         Cancels a scheduled subscription update, such as a future downgrade or plan
@@ -223,6 +245,8 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -238,7 +262,11 @@ class AsyncFutureUpdateResource(AsyncAPIResource):
         return await self._delete(
             path_template("/api/v1/subscriptions/{id}/future-update/schedule", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CancelSubscription,
         )

@@ -205,7 +205,7 @@ customer_response = client.v1.customers.update(
     id="x",
     passthrough={},
 )
-print(customer_response.passthrough)
+print(customer_response.data)
 ```
 
 ## Handling errors

@@ -67,7 +67,6 @@ class GrantsResource(SyncAPIResource):
         payment_collection_method: Literal["CHARGE", "INVOICE", "NONE"] | Omit = omit,
         priority: int | Omit = omit,
         resource_id: str | Omit = omit,
-        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -76,6 +75,7 @@ class GrantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CreditGrantResponse:
         """
         Creates a new credit grant for a customer with specified amount, type, and
@@ -134,11 +134,12 @@ class GrantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -168,7 +169,11 @@ class GrantsResource(SyncAPIResource):
                 grant_create_params.GrantCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CreditGrantResponse,
         )
@@ -255,7 +260,6 @@ class GrantsResource(SyncAPIResource):
         self,
         id: str,
         *,
-        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -264,6 +268,7 @@ class GrantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CreditGrantResponse:
         """
         Voids an existing credit grant, preventing further consumption of the remaining
@@ -277,13 +282,14 @@ class GrantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -293,7 +299,11 @@ class GrantsResource(SyncAPIResource):
         return self._post(
             path_template("/api/v1/credits/grants/{id}/void", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CreditGrantResponse,
         )
@@ -339,7 +349,6 @@ class AsyncGrantsResource(AsyncAPIResource):
         payment_collection_method: Literal["CHARGE", "INVOICE", "NONE"] | Omit = omit,
         priority: int | Omit = omit,
         resource_id: str | Omit = omit,
-        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -348,6 +357,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CreditGrantResponse:
         """
         Creates a new credit grant for a customer with specified amount, type, and
@@ -406,11 +416,12 @@ class AsyncGrantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -440,7 +451,11 @@ class AsyncGrantsResource(AsyncAPIResource):
                 grant_create_params.GrantCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CreditGrantResponse,
         )
@@ -527,7 +542,6 @@ class AsyncGrantsResource(AsyncAPIResource):
         self,
         id: str,
         *,
-        idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -536,6 +550,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CreditGrantResponse:
         """
         Voids an existing credit grant, preventing further consumption of the remaining
@@ -549,13 +564,14 @@ class AsyncGrantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -565,7 +581,11 @@ class AsyncGrantsResource(AsyncAPIResource):
         return await self._post(
             path_template("/api/v1/credits/grants/{id}/void", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CreditGrantResponse,
         )

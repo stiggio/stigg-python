@@ -85,6 +85,7 @@ class EventsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EventEstimateResponse:
         """Estimates the credit cost of a usage event without ingesting it.
 
@@ -111,6 +112,8 @@ class EventsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -133,7 +136,11 @@ class EventsResource(SyncAPIResource):
                 event_estimate_params.EventEstimateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EventEstimateResponse,
         )
@@ -150,6 +157,7 @@ class EventsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EventReportResponse:
         """Reports raw usage events for event-based metering.
 
@@ -166,6 +174,8 @@ class EventsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -180,7 +190,11 @@ class EventsResource(SyncAPIResource):
             "/api/v1/events",
             body=maybe_transform({"events": events}, event_report_params.EventReportParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EventReportResponse,
         )
@@ -231,6 +245,7 @@ class AsyncEventsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EventEstimateResponse:
         """Estimates the credit cost of a usage event without ingesting it.
 
@@ -257,6 +272,8 @@ class AsyncEventsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -279,7 +296,11 @@ class AsyncEventsResource(AsyncAPIResource):
                 event_estimate_params.EventEstimateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EventEstimateResponse,
         )
@@ -296,6 +317,7 @@ class AsyncEventsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EventReportResponse:
         """Reports raw usage events for event-based metering.
 
@@ -312,6 +334,8 @@ class AsyncEventsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -326,7 +350,11 @@ class AsyncEventsResource(AsyncAPIResource):
             "/api/v1/events",
             body=await async_maybe_transform({"events": events}, event_report_params.EventReportParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EventReportResponse,
         )

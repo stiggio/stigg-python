@@ -82,8 +82,6 @@ class GrantCreateParams(TypedDict, total=False):
     resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
     """The resource ID to scope the grant to"""
 
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
-
     x_account_id: Annotated[str, PropertyInfo(alias="X-ACCOUNT-ID")]
 
     x_environment_id: Annotated[str, PropertyInfo(alias="X-ENVIRONMENT-ID")]

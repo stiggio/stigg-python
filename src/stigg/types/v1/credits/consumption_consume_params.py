@@ -27,7 +27,7 @@ class ConsumptionConsumeParams(TypedDict, total=False):
     dimensions: Dict[str, Union[str, float, bool]]
     """Optional dimensions describing the consumption"""
 
-    body_idempotency_key: Annotated[str, PropertyInfo(alias="idempotencyKey")]
+    api_idempotency_key: Annotated[str, PropertyInfo(alias="idempotencyKey")]
     """Deprecated: send the Idempotency-Key header instead.
 
     A unique key used to deduplicate the consumption. A request must send this key
@@ -36,8 +36,6 @@ class ConsumptionConsumeParams(TypedDict, total=False):
 
     resource_id: Annotated[str, PropertyInfo(alias="resourceId")]
     """Optional resource the consumption is attributed to"""
-
-    header_idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
 
     x_account_id: Annotated[str, PropertyInfo(alias="X-ACCOUNT-ID")]
 

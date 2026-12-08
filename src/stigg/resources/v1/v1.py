@@ -106,6 +106,11 @@ __all__ = ["V1Resource", "AsyncV1Resource"]
 
 class V1Resource(SyncAPIResource):
     @cached_property
+    def plans(self) -> PlansResource:
+        """Operations related to plans"""
+        return PlansResource(self._client)
+
+    @cached_property
     def customers(self) -> CustomersResource:
         return CustomersResource(self._client)
 
@@ -136,11 +141,6 @@ class V1Resource(SyncAPIResource):
     def addons(self) -> AddonsResource:
         """Operations related to addons"""
         return AddonsResource(self._client)
-
-    @cached_property
-    def plans(self) -> PlansResource:
-        """Operations related to plans"""
-        return PlansResource(self._client)
 
     @cached_property
     def usage(self) -> UsageResource:
@@ -182,6 +182,11 @@ class V1Resource(SyncAPIResource):
 
 class AsyncV1Resource(AsyncAPIResource):
     @cached_property
+    def plans(self) -> AsyncPlansResource:
+        """Operations related to plans"""
+        return AsyncPlansResource(self._client)
+
+    @cached_property
     def customers(self) -> AsyncCustomersResource:
         return AsyncCustomersResource(self._client)
 
@@ -212,11 +217,6 @@ class AsyncV1Resource(AsyncAPIResource):
     def addons(self) -> AsyncAddonsResource:
         """Operations related to addons"""
         return AsyncAddonsResource(self._client)
-
-    @cached_property
-    def plans(self) -> AsyncPlansResource:
-        """Operations related to plans"""
-        return AsyncPlansResource(self._client)
 
     @cached_property
     def usage(self) -> AsyncUsageResource:
@@ -261,6 +261,11 @@ class V1ResourceWithRawResponse:
         self._v1 = v1
 
     @cached_property
+    def plans(self) -> PlansResourceWithRawResponse:
+        """Operations related to plans"""
+        return PlansResourceWithRawResponse(self._v1.plans)
+
+    @cached_property
     def customers(self) -> CustomersResourceWithRawResponse:
         return CustomersResourceWithRawResponse(self._v1.customers)
 
@@ -293,11 +298,6 @@ class V1ResourceWithRawResponse:
         return AddonsResourceWithRawResponse(self._v1.addons)
 
     @cached_property
-    def plans(self) -> PlansResourceWithRawResponse:
-        """Operations related to plans"""
-        return PlansResourceWithRawResponse(self._v1.plans)
-
-    @cached_property
     def usage(self) -> UsageResourceWithRawResponse:
         """Operations related to usage & metering"""
         return UsageResourceWithRawResponse(self._v1.usage)
@@ -319,6 +319,11 @@ class V1ResourceWithRawResponse:
 class AsyncV1ResourceWithRawResponse:
     def __init__(self, v1: AsyncV1Resource) -> None:
         self._v1 = v1
+
+    @cached_property
+    def plans(self) -> AsyncPlansResourceWithRawResponse:
+        """Operations related to plans"""
+        return AsyncPlansResourceWithRawResponse(self._v1.plans)
 
     @cached_property
     def customers(self) -> AsyncCustomersResourceWithRawResponse:
@@ -353,11 +358,6 @@ class AsyncV1ResourceWithRawResponse:
         return AsyncAddonsResourceWithRawResponse(self._v1.addons)
 
     @cached_property
-    def plans(self) -> AsyncPlansResourceWithRawResponse:
-        """Operations related to plans"""
-        return AsyncPlansResourceWithRawResponse(self._v1.plans)
-
-    @cached_property
     def usage(self) -> AsyncUsageResourceWithRawResponse:
         """Operations related to usage & metering"""
         return AsyncUsageResourceWithRawResponse(self._v1.usage)
@@ -379,6 +379,11 @@ class AsyncV1ResourceWithRawResponse:
 class V1ResourceWithStreamingResponse:
     def __init__(self, v1: V1Resource) -> None:
         self._v1 = v1
+
+    @cached_property
+    def plans(self) -> PlansResourceWithStreamingResponse:
+        """Operations related to plans"""
+        return PlansResourceWithStreamingResponse(self._v1.plans)
 
     @cached_property
     def customers(self) -> CustomersResourceWithStreamingResponse:
@@ -413,11 +418,6 @@ class V1ResourceWithStreamingResponse:
         return AddonsResourceWithStreamingResponse(self._v1.addons)
 
     @cached_property
-    def plans(self) -> PlansResourceWithStreamingResponse:
-        """Operations related to plans"""
-        return PlansResourceWithStreamingResponse(self._v1.plans)
-
-    @cached_property
     def usage(self) -> UsageResourceWithStreamingResponse:
         """Operations related to usage & metering"""
         return UsageResourceWithStreamingResponse(self._v1.usage)
@@ -439,6 +439,11 @@ class V1ResourceWithStreamingResponse:
 class AsyncV1ResourceWithStreamingResponse:
     def __init__(self, v1: AsyncV1Resource) -> None:
         self._v1 = v1
+
+    @cached_property
+    def plans(self) -> AsyncPlansResourceWithStreamingResponse:
+        """Operations related to plans"""
+        return AsyncPlansResourceWithStreamingResponse(self._v1.plans)
 
     @cached_property
     def customers(self) -> AsyncCustomersResourceWithStreamingResponse:
@@ -471,11 +476,6 @@ class AsyncV1ResourceWithStreamingResponse:
     def addons(self) -> AsyncAddonsResourceWithStreamingResponse:
         """Operations related to addons"""
         return AsyncAddonsResourceWithStreamingResponse(self._v1.addons)
-
-    @cached_property
-    def plans(self) -> AsyncPlansResourceWithStreamingResponse:
-        """Operations related to plans"""
-        return AsyncPlansResourceWithStreamingResponse(self._v1.plans)
 
     @cached_property
     def usage(self) -> AsyncUsageResourceWithStreamingResponse:

@@ -106,6 +106,12 @@ from .subscriptions import (
 )
 
 __all__ = [
+    "PlansResource",
+    "AsyncPlansResource",
+    "PlansResourceWithRawResponse",
+    "AsyncPlansResourceWithRawResponse",
+    "PlansResourceWithStreamingResponse",
+    "AsyncPlansResourceWithStreamingResponse",
     "CustomersResource",
     "AsyncCustomersResource",
     "CustomersResourceWithRawResponse",
@@ -148,12 +154,6 @@ __all__ = [
     "AsyncAddonsResourceWithRawResponse",
     "AddonsResourceWithStreamingResponse",
     "AsyncAddonsResourceWithStreamingResponse",
-    "PlansResource",
-    "AsyncPlansResource",
-    "PlansResourceWithRawResponse",
-    "AsyncPlansResourceWithRawResponse",
-    "PlansResourceWithStreamingResponse",
-    "AsyncPlansResourceWithStreamingResponse",
     "UsageResource",
     "AsyncUsageResource",
     "UsageResourceWithRawResponse",

@@ -107,6 +107,8 @@ class Stigg(SyncAPIClient):
             _strict_response_validation=_strict_response_validation,
         )
 
+        self._idempotency_header = "Idempotency-Key"
+
     @cached_property
     def v1(self) -> V1Resource:
         from .resources.v1 import V1Resource
@@ -301,6 +303,8 @@ class AsyncStigg(AsyncAPIClient):
             custom_query=default_query,
             _strict_response_validation=_strict_response_validation,
         )
+
+        self._idempotency_header = "Idempotency-Key"
 
     @cached_property
     def v1(self) -> AsyncV1Resource:

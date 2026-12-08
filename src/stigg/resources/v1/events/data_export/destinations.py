@@ -57,6 +57,7 @@ class DestinationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationCreateResponse:
         """
         Register a destination on the environment's DATA_EXPORT integration.
@@ -75,6 +76,8 @@ class DestinationsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -96,7 +99,11 @@ class DestinationsResource(SyncAPIResource):
                 destination_create_params.DestinationCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationCreateResponse,
         )
@@ -113,6 +120,7 @@ class DestinationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationDeleteResponse:
         """
         Disconnect a destination: stops the provider sync (deletes the provider
@@ -127,6 +135,8 @@ class DestinationsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not destination_id:
             raise ValueError(f"Expected a non-empty value for `destination_id` but received {destination_id!r}")
@@ -142,7 +152,11 @@ class DestinationsResource(SyncAPIResource):
         return self._delete(
             path_template("/api/v1/data-export/destinations/{destination_id}", destination_id=destination_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationDeleteResponse,
         )
@@ -161,6 +175,7 @@ class DestinationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationUpdateSelectionResponse:
         """Update a destination's entity selection.
 
@@ -178,6 +193,8 @@ class DestinationsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not destination_id:
             raise ValueError(f"Expected a non-empty value for `destination_id` but received {destination_id!r}")
@@ -200,7 +217,11 @@ class DestinationsResource(SyncAPIResource):
                 destination_update_selection_params.DestinationUpdateSelectionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationUpdateSelectionResponse,
         )
@@ -240,6 +261,7 @@ class AsyncDestinationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationCreateResponse:
         """
         Register a destination on the environment's DATA_EXPORT integration.
@@ -258,6 +280,8 @@ class AsyncDestinationsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -279,7 +303,11 @@ class AsyncDestinationsResource(AsyncAPIResource):
                 destination_create_params.DestinationCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationCreateResponse,
         )
@@ -296,6 +324,7 @@ class AsyncDestinationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationDeleteResponse:
         """
         Disconnect a destination: stops the provider sync (deletes the provider
@@ -310,6 +339,8 @@ class AsyncDestinationsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not destination_id:
             raise ValueError(f"Expected a non-empty value for `destination_id` but received {destination_id!r}")
@@ -325,7 +356,11 @@ class AsyncDestinationsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/api/v1/data-export/destinations/{destination_id}", destination_id=destination_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationDeleteResponse,
         )
@@ -344,6 +379,7 @@ class AsyncDestinationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DestinationUpdateSelectionResponse:
         """Update a destination's entity selection.
 
@@ -361,6 +397,8 @@ class AsyncDestinationsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not destination_id:
             raise ValueError(f"Expected a non-empty value for `destination_id` but received {destination_id!r}")
@@ -383,7 +421,11 @@ class AsyncDestinationsResource(AsyncAPIResource):
                 destination_update_selection_params.DestinationUpdateSelectionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DestinationUpdateSelectionResponse,
         )

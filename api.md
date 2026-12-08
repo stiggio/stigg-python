@@ -1,5 +1,48 @@
 # V1
 
+## Plans
+
+Types:
+
+```python
+from stigg.types.v1 import (
+    Plan,
+    PlanListResponse,
+    PlanListChargesResponse,
+    PlanListOverageChargesResponse,
+    PlanPublishResponse,
+    PlanRemoveDraftResponse,
+)
+```
+
+Methods:
+
+- <code title="post /api/v1/plans">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">create</a>(\*\*<a href="src/stigg/types/v1/plan_create_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
+- <code title="get /api/v1/plans/{id}">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">retrieve</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
+- <code title="patch /api/v1/plans/{id}">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">update</a>(id, \*\*<a href="src/stigg/types/v1/plan_update_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
+- <code title="get /api/v1/plans">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list</a>(\*\*<a href="src/stigg/types/v1/plan_list_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_response.py">SyncMyCursorIDPage[PlanListResponse]</a></code>
+- <code title="post /api/v1/plans/{id}/archive">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">archive</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
+- <code title="post /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">create_draft</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
+- <code title="get /api/v1/plans/{id}/charges">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list_charges</a>(id, \*\*<a href="src/stigg/types/v1/plan_list_charges_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_charges_response.py">SyncMyCursorIDPage[PlanListChargesResponse]</a></code>
+- <code title="get /api/v1/plans/{id}/overage-charges">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list_overage_charges</a>(id, \*\*<a href="src/stigg/types/v1/plan_list_overage_charges_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_overage_charges_response.py">SyncMyCursorIDPage[PlanListOverageChargesResponse]</a></code>
+- <code title="post /api/v1/plans/{id}/publish">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">publish</a>(id, \*\*<a href="src/stigg/types/v1/plan_publish_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_publish_response.py">PlanPublishResponse</a></code>
+- <code title="delete /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">remove_draft</a>(id) -> <a href="./src/stigg/types/v1/plan_remove_draft_response.py">PlanRemoveDraftResponse</a></code>
+
+### Entitlements
+
+Types:
+
+```python
+from stigg.types.v1.plans import PlanEntitlement, EntitlementCreateResponse, EntitlementListResponse
+```
+
+Methods:
+
+- <code title="post /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">create</a>(plan_id, \*\*<a href="src/stigg/types/v1/plans/entitlement_create_params.py">params</a>) -> <a href="./src/stigg/types/v1/plans/entitlement_create_response.py">EntitlementCreateResponse</a></code>
+- <code title="patch /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">update</a>(id, \*, plan_id, \*\*<a href="src/stigg/types/v1/plans/entitlement_update_params.py">params</a>) -> <a href="./src/stigg/types/v1/plans/plan_entitlement.py">PlanEntitlement</a></code>
+- <code title="get /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">list</a>(plan_id) -> <a href="./src/stigg/types/v1/plans/entitlement_list_response.py">EntitlementListResponse</a></code>
+- <code title="delete /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">delete</a>(id, \*, plan_id) -> <a href="./src/stigg/types/v1/plans/plan_entitlement.py">PlanEntitlement</a></code>
+
 ## Customers
 
 Types:
@@ -385,49 +428,6 @@ Methods:
 - <code title="patch /api/v1/addons/{addonId}/entitlements/{id}">client.v1.addons.entitlements.<a href="./src/stigg/resources/v1/addons/entitlements.py">update</a>(id, \*, addon_id, \*\*<a href="src/stigg/types/v1/addons/entitlement_update_params.py">params</a>) -> <a href="./src/stigg/types/v1/addons/addon_package_entitlement.py">AddonPackageEntitlement</a></code>
 - <code title="get /api/v1/addons/{addonId}/entitlements">client.v1.addons.entitlements.<a href="./src/stigg/resources/v1/addons/entitlements.py">list</a>(addon_id) -> <a href="./src/stigg/types/v1/addons/entitlement_list_response.py">EntitlementListResponse</a></code>
 - <code title="delete /api/v1/addons/{addonId}/entitlements/{id}">client.v1.addons.entitlements.<a href="./src/stigg/resources/v1/addons/entitlements.py">delete</a>(id, \*, addon_id) -> <a href="./src/stigg/types/v1/addons/addon_package_entitlement.py">AddonPackageEntitlement</a></code>
-
-## Plans
-
-Types:
-
-```python
-from stigg.types.v1 import (
-    Plan,
-    PlanListResponse,
-    PlanListChargesResponse,
-    PlanListOverageChargesResponse,
-    PlanPublishResponse,
-    PlanRemoveDraftResponse,
-)
-```
-
-Methods:
-
-- <code title="post /api/v1/plans">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">create</a>(\*\*<a href="src/stigg/types/v1/plan_create_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
-- <code title="get /api/v1/plans/{id}">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">retrieve</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
-- <code title="patch /api/v1/plans/{id}">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">update</a>(id, \*\*<a href="src/stigg/types/v1/plan_update_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
-- <code title="get /api/v1/plans">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list</a>(\*\*<a href="src/stigg/types/v1/plan_list_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_response.py">SyncMyCursorIDPage[PlanListResponse]</a></code>
-- <code title="post /api/v1/plans/{id}/archive">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">archive</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
-- <code title="post /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">create_draft</a>(id) -> <a href="./src/stigg/types/v1/plan.py">Plan</a></code>
-- <code title="get /api/v1/plans/{id}/charges">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list_charges</a>(id, \*\*<a href="src/stigg/types/v1/plan_list_charges_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_charges_response.py">SyncMyCursorIDPage[PlanListChargesResponse]</a></code>
-- <code title="get /api/v1/plans/{id}/overage-charges">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">list_overage_charges</a>(id, \*\*<a href="src/stigg/types/v1/plan_list_overage_charges_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_list_overage_charges_response.py">SyncMyCursorIDPage[PlanListOverageChargesResponse]</a></code>
-- <code title="post /api/v1/plans/{id}/publish">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">publish</a>(id, \*\*<a href="src/stigg/types/v1/plan_publish_params.py">params</a>) -> <a href="./src/stigg/types/v1/plan_publish_response.py">PlanPublishResponse</a></code>
-- <code title="delete /api/v1/plans/{id}/draft">client.v1.plans.<a href="./src/stigg/resources/v1/plans/plans.py">remove_draft</a>(id) -> <a href="./src/stigg/types/v1/plan_remove_draft_response.py">PlanRemoveDraftResponse</a></code>
-
-### Entitlements
-
-Types:
-
-```python
-from stigg.types.v1.plans import PlanEntitlement, EntitlementCreateResponse, EntitlementListResponse
-```
-
-Methods:
-
-- <code title="post /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">create</a>(plan_id, \*\*<a href="src/stigg/types/v1/plans/entitlement_create_params.py">params</a>) -> <a href="./src/stigg/types/v1/plans/entitlement_create_response.py">EntitlementCreateResponse</a></code>
-- <code title="patch /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">update</a>(id, \*, plan_id, \*\*<a href="src/stigg/types/v1/plans/entitlement_update_params.py">params</a>) -> <a href="./src/stigg/types/v1/plans/plan_entitlement.py">PlanEntitlement</a></code>
-- <code title="get /api/v1/plans/{planId}/entitlements">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">list</a>(plan_id) -> <a href="./src/stigg/types/v1/plans/entitlement_list_response.py">EntitlementListResponse</a></code>
-- <code title="delete /api/v1/plans/{planId}/entitlements/{id}">client.v1.plans.entitlements.<a href="./src/stigg/resources/v1/plans/entitlements.py">delete</a>(id, \*, plan_id) -> <a href="./src/stigg/types/v1/plans/plan_entitlement.py">PlanEntitlement</a></code>
 
 ## Usage
 

@@ -40,9 +40,8 @@ class TestConsumption:
             customer_id="customerId",
             created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             dimensions={"foo": "string"},
-            body_idempotency_key="x",
+            api_idempotency_key="x",
             resource_id="resourceId",
-            header_idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )
@@ -178,9 +177,8 @@ class TestAsyncConsumption:
             customer_id="customerId",
             created_at=parse_datetime("2019-12-27T18:11:19.117Z"),
             dimensions={"foo": "string"},
-            body_idempotency_key="x",
+            api_idempotency_key="x",
             resource_id="resourceId",
-            header_idempotency_key="Idempotency-Key",
             x_account_id="X-ACCOUNT-ID",
             x_environment_id="X-ENVIRONMENT-ID",
         )

@@ -108,6 +108,7 @@ class DataExportResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DataExportTriggerSyncResponse:
         """
         Trigger a sync for one destination or all destinations under the provider
@@ -123,6 +124,8 @@ class DataExportResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -139,7 +142,11 @@ class DataExportResource(SyncAPIResource):
                 {"destination_id": destination_id}, data_export_trigger_sync_params.DataExportTriggerSyncParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DataExportTriggerSyncResponse,
         )
@@ -223,6 +230,7 @@ class AsyncDataExportResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> DataExportTriggerSyncResponse:
         """
         Trigger a sync for one destination or all destinations under the provider
@@ -238,6 +246,8 @@ class AsyncDataExportResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -254,7 +264,11 @@ class AsyncDataExportResource(AsyncAPIResource):
                 {"destination_id": destination_id}, data_export_trigger_sync_params.DataExportTriggerSyncParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=DataExportTriggerSyncResponse,
         )

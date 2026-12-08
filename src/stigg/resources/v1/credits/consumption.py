@@ -53,9 +53,8 @@ class ConsumptionResource(SyncAPIResource):
         customer_id: str,
         created_at: Union[str, datetime] | Omit = omit,
         dimensions: Dict[str, Union[str, float, bool]] | Omit = omit,
-        body_idempotency_key: str | Omit = omit,
+        api_idempotency_key: str | Omit = omit,
         resource_id: str | Omit = omit,
-        header_idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -64,6 +63,7 @@ class ConsumptionResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ConsumptionConsumeResponse:
         """
         Consumes a specified amount of credits directly from a customer wallet, with no
@@ -80,7 +80,7 @@ class ConsumptionResource(SyncAPIResource):
 
           dimensions: Optional dimensions describing the consumption
 
-          body_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
+          api_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
               deduplicate the consumption. A request must send this key or the header.
 
           resource_id: Optional resource the consumption is attributed to
@@ -92,11 +92,12 @@ class ConsumptionResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": header_idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -112,13 +113,17 @@ class ConsumptionResource(SyncAPIResource):
                     "customer_id": customer_id,
                     "created_at": created_at,
                     "dimensions": dimensions,
-                    "body_idempotency_key": body_idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "resource_id": resource_id,
                 },
                 consumption_consume_params.ConsumptionConsumeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ConsumptionConsumeResponse,
         )
@@ -135,6 +140,7 @@ class ConsumptionResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ConsumptionConsumeAsyncResponse:
         """Consumes credits directly from customer wallets asynchronously.
 
@@ -151,6 +157,8 @@ class ConsumptionResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -167,7 +175,11 @@ class ConsumptionResource(SyncAPIResource):
                 {"consumptions": consumptions}, consumption_consume_async_params.ConsumptionConsumeAsyncParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ConsumptionConsumeAsyncResponse,
         )
@@ -201,9 +213,8 @@ class AsyncConsumptionResource(AsyncAPIResource):
         customer_id: str,
         created_at: Union[str, datetime] | Omit = omit,
         dimensions: Dict[str, Union[str, float, bool]] | Omit = omit,
-        body_idempotency_key: str | Omit = omit,
+        api_idempotency_key: str | Omit = omit,
         resource_id: str | Omit = omit,
-        header_idempotency_key: str | Omit = omit,
         x_account_id: str | Omit = omit,
         x_environment_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -212,6 +223,7 @@ class AsyncConsumptionResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ConsumptionConsumeResponse:
         """
         Consumes a specified amount of credits directly from a customer wallet, with no
@@ -228,7 +240,7 @@ class AsyncConsumptionResource(AsyncAPIResource):
 
           dimensions: Optional dimensions describing the consumption
 
-          body_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
+          api_idempotency_key: Deprecated: send the Idempotency-Key header instead. A unique key used to
               deduplicate the consumption. A request must send this key or the header.
 
           resource_id: Optional resource the consumption is attributed to
@@ -240,11 +252,12 @@ class AsyncConsumptionResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
                 {
-                    "Idempotency-Key": header_idempotency_key,
                     "X-ACCOUNT-ID": x_account_id,
                     "X-ENVIRONMENT-ID": x_environment_id,
                 }
@@ -260,13 +273,17 @@ class AsyncConsumptionResource(AsyncAPIResource):
                     "customer_id": customer_id,
                     "created_at": created_at,
                     "dimensions": dimensions,
-                    "body_idempotency_key": body_idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "resource_id": resource_id,
                 },
                 consumption_consume_params.ConsumptionConsumeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ConsumptionConsumeResponse,
         )
@@ -283,6 +300,7 @@ class AsyncConsumptionResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ConsumptionConsumeAsyncResponse:
         """Consumes credits directly from customer wallets asynchronously.
 
@@ -299,6 +317,8 @@ class AsyncConsumptionResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -315,7 +335,11 @@ class AsyncConsumptionResource(AsyncAPIResource):
                 {"consumptions": consumptions}, consumption_consume_async_params.ConsumptionConsumeAsyncParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ConsumptionConsumeAsyncResponse,
         )

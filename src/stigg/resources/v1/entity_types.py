@@ -129,6 +129,7 @@ class EntityTypesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityTypeArchiveResponse:
         """Archives entity types in bulk by id.
 
@@ -145,6 +146,8 @@ class EntityTypesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -159,7 +162,11 @@ class EntityTypesResource(SyncAPIResource):
             "/api/v1/entity-types/archive",
             body=maybe_transform({"ids": ids}, entity_type_archive_params.EntityTypeArchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityTypeArchiveResponse,
         )
@@ -222,6 +229,7 @@ class EntityTypesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityTypeUpsertResponse:
         """Batched create-or-update of entity types.
 
@@ -239,6 +247,8 @@ class EntityTypesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -253,7 +263,11 @@ class EntityTypesResource(SyncAPIResource):
             "/api/v1/entity-types",
             body=maybe_transform({"types": types}, entity_type_upsert_params.EntityTypeUpsertParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityTypeUpsertResponse,
         )
@@ -360,6 +374,7 @@ class AsyncEntityTypesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityTypeArchiveResponse:
         """Archives entity types in bulk by id.
 
@@ -376,6 +391,8 @@ class AsyncEntityTypesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -390,7 +407,11 @@ class AsyncEntityTypesResource(AsyncAPIResource):
             "/api/v1/entity-types/archive",
             body=await async_maybe_transform({"ids": ids}, entity_type_archive_params.EntityTypeArchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityTypeArchiveResponse,
         )
@@ -453,6 +474,7 @@ class AsyncEntityTypesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntityTypeUpsertResponse:
         """Batched create-or-update of entity types.
 
@@ -470,6 +492,8 @@ class AsyncEntityTypesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         extra_headers = {
             **strip_not_given(
@@ -484,7 +508,11 @@ class AsyncEntityTypesResource(AsyncAPIResource):
             "/api/v1/entity-types",
             body=await async_maybe_transform({"types": types}, entity_type_upsert_params.EntityTypeUpsertParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntityTypeUpsertResponse,
         )

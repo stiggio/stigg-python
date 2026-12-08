@@ -60,6 +60,7 @@ class UsageResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageChargeUsageResponse:
         """
         Immediately charges usage for a subscription via the billing integration.
@@ -75,6 +76,8 @@ class UsageResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -91,7 +94,11 @@ class UsageResource(SyncAPIResource):
             path_template("/api/v1/subscriptions/{id}/usage/charge", id=id),
             body=maybe_transform({"until_date": until_date}, usage_charge_usage_params.UsageChargeUsageParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageChargeUsageResponse,
         )
@@ -108,6 +115,7 @@ class UsageResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageSyncResponse:
         """
         Triggers a usage sync for a subscription, reporting current usage to the billing
@@ -121,6 +129,8 @@ class UsageResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -136,7 +146,11 @@ class UsageResource(SyncAPIResource):
         return self._post(
             path_template("/api/v1/subscriptions/{id}/usage/sync", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageSyncResponse,
         )
@@ -177,6 +191,7 @@ class AsyncUsageResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageChargeUsageResponse:
         """
         Immediately charges usage for a subscription via the billing integration.
@@ -192,6 +207,8 @@ class AsyncUsageResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -210,7 +227,11 @@ class AsyncUsageResource(AsyncAPIResource):
                 {"until_date": until_date}, usage_charge_usage_params.UsageChargeUsageParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageChargeUsageResponse,
         )
@@ -227,6 +248,7 @@ class AsyncUsageResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageSyncResponse:
         """
         Triggers a usage sync for a subscription, reporting current usage to the billing
@@ -240,6 +262,8 @@ class AsyncUsageResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -255,7 +279,11 @@ class AsyncUsageResource(AsyncAPIResource):
         return await self._post(
             path_template("/api/v1/subscriptions/{id}/usage/sync", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageSyncResponse,
         )

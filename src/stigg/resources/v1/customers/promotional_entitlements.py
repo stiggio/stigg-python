@@ -62,6 +62,7 @@ class PromotionalEntitlementsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PromotionalEntitlementCreateResponse:
         """
         Grants promotional entitlements to a customer, providing feature access outside
@@ -77,6 +78,8 @@ class PromotionalEntitlementsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -96,7 +99,11 @@ class PromotionalEntitlementsResource(SyncAPIResource):
                 promotional_entitlement_create_params.PromotionalEntitlementCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PromotionalEntitlementCreateResponse,
         )
@@ -188,6 +195,7 @@ class PromotionalEntitlementsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PromotionalEntitlementRevokeResponse:
         """
         Revokes a previously granted promotional entitlement from a customer for a
@@ -201,6 +209,8 @@ class PromotionalEntitlementsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -218,7 +228,11 @@ class PromotionalEntitlementsResource(SyncAPIResource):
         return self._delete(
             path_template("/api/v1/customers/{id}/promotional-entitlements/{feature_id}", id=id, feature_id=feature_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PromotionalEntitlementRevokeResponse,
         )
@@ -259,6 +273,7 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PromotionalEntitlementCreateResponse:
         """
         Grants promotional entitlements to a customer, providing feature access outside
@@ -274,6 +289,8 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -293,7 +310,11 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
                 promotional_entitlement_create_params.PromotionalEntitlementCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PromotionalEntitlementCreateResponse,
         )
@@ -385,6 +406,7 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PromotionalEntitlementRevokeResponse:
         """
         Revokes a previously granted promotional entitlement from a customer for a
@@ -398,6 +420,8 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -415,7 +439,11 @@ class AsyncPromotionalEntitlementsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/api/v1/customers/{id}/promotional-entitlements/{feature_id}", id=id, feature_id=feature_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PromotionalEntitlementRevokeResponse,
         )
