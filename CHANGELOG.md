@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.0-beta.61](https://github.com/stiggio/stigg-python/compare/v0.1.0-beta.60...v0.1.0-beta.61) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([1bfc934](https://github.com/stiggio/stigg-python/commit/1bfc934cdbbbff25c53a107f571acf50bb077115))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([7f7b6d3](https://github.com/stiggio/stigg-python/commit/7f7b6d3247b5579b6961c0c918c97647bc5e077b))
+* sync OpenAPI spec from stigg-api ([67fe0e3](https://github.com/stiggio/stigg-python/commit/67fe0e31b5ac988805be078e38685f3f155b3180))
+
 ## [0.1.0-beta.60](https://github.com/stiggio/stigg-python/compare/v0.1.0-beta.59...v0.1.0-beta.60) (2026-12-03)
 
 
